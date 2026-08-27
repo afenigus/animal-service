@@ -4,8 +4,8 @@ import Customer from './views/customer/Customer.jsx';
 import SideBar from './components/layout/SideBar';
 import HomePage from './page/home/HomePage.jsx';
 import SupplierList from "./views/supply/SupplierList.jsx";
-import LoginPage from "./views/auth/Login.jsx";
-import SignUp from "./views/auth/Signup.jsx";
+import LoginPage from "./page/login/Login.jsx";
+import SignUp from "./page/login/Signup.jsx";
 
 function App() {
   return (
