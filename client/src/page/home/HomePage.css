@@ -128,10 +128,18 @@
   }
 
   .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
+  margin-bottom: 16px;
+  width: 22px;
+  height: 22px;
+}
+
+@media (max-width: 1025px) {
+  .icon {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
   }
+}
 
   @media (max-width: 1024px) {
     flex-direction: column;
@@ -255,7 +263,7 @@ code {
 .hm1 {
   font-size: 56px;
   letter-spacing: -1.68px;
-  margin: 32px 0;
+  margin: 0 0 32px;
   @media (max-width: 1024px) {
     font-size: 36px;
     margin: 20px 0;

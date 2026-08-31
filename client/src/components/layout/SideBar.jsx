@@ -41,10 +41,7 @@ const itemsMenu = [
   ]),
   getItem("Customer", "/customer", <TeamOutlined />),
   getItem("Doctor", "/doctor", <UserOutlined />),
-  getItem("Sales", "/sales", <DollarOutlined />, [
-      getItem("Cash Sales", "/cash-Sale", <DollarOutlined />),
-      getItem("Credit Sales", "/credit-Sale", <DollarOutlined />),
-    ]),
+  getItem("Sales", "/sales", <DollarOutlined />),
   getItem("Vaccine", "/vaccines", <DollarOutlined />, [
     getItem("Vaccination", "/vaccination" ),
     getItem("Vaccination Given", "/vaccination-given" ),
