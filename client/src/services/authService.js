@@ -34,6 +34,7 @@ export const register = async (
     // saveData(response.data);
     return response.data;
   } catch (error) {
-    throw new Error("Registration failed");
+  console.error("Registration failed:", error.response?.data || error.message);
+  throw error;
   }
 };

@@ -82,9 +82,9 @@ const SupplierList = () => {
       key: "phone_no",
     },
     {
-      title: "Email",
-      dataIndex: "email",
-      key: "email",
+      title: "Location",
+      dataIndex: "location",
+      key: "location",
     },
     {
       render: (_, record) => (
@@ -116,7 +116,7 @@ const SupplierList = () => {
         })
         .catch((err) => {
           message.error("You can't delete this Item!");
-          setItemDeleteView(false);
+          setSupplierDeleteView(false);
         });
     } catch (err) {
       // console.log(err);
@@ -128,7 +128,7 @@ const SupplierList = () => {
     // SupplierTemplates(data);
   };
   return (
-    <div className=" ">
+    <div className="ml-3 mr-3">
       <h1 className="text-sm sm:text-base md:text-lg lg:text-xl text-center whitespace-nowrap">This is supplier table list </h1>
       <Divider className="p-1 m-1"/>
       {supplierAddView && (
@@ -199,7 +199,7 @@ const SupplierList = () => {
       <Button
         // classNames=""
         onClick={() => handleExport(storeSupplier)}
-        className="mb-4 ml-5">
+        className="mb-4 ml-4">
         Export To Excel
       </Button>
       <Table

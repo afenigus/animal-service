@@ -1,6 +1,6 @@
 import { Routes, Route } from "react-router-dom";
 // import './App.css'
-import Customer from './views/customer/Customer.jsx';
+import Customer from './views/customer/CustomerList.jsx';
 import SideBar from './components/layout/SideBar';
 import HomePage from './page/home/HomePage.jsx';
 import SupplierList from "./views/supply/SupplierList.jsx";
@@ -20,6 +20,7 @@ import PFUL from "./views/goat/parenatalfollowup/PFUL.jsx";
 import SalesList from "./views/sales/SalesList.jsx";
 import VaccinationList from "./views/vaccine/vaccination/VaccinationList.jsx";
 import VGL from "./views/vaccine/vaccinegiven/VGL.jsx";
+import UserList from "./views/user/UserList.jsx";
 
 function App() {
   return (
@@ -160,18 +161,10 @@ function App() {
           }
         />
         <Route
-          path="/customer"
+          path="/user"
           element={
             <SideBar>
-              <Customer />
-            </SideBar>
-          }
-        />
-        <Route
-          path="/supplier"
-          element={
-            <SideBar>
-              <SupplierList />
+              <UserList />
             </SideBar>
           }
         />

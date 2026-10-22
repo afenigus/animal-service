@@ -2,8 +2,8 @@ import { Button, Form, Input, message } from "antd";
 import api from "../../utils/api";
 import { useForm } from "antd/es/form/Form";
 import { useEffect, useRef, useState } from "react";
-import PhoneInput from "react-phone-number-input";
 import "react-phone-number-input/style.css";
+import PhoneInput, {isValidPhoneNumber} from "react-phone-number-input";
 
 const Supplier = ({
   setSupplierAddView,
@@ -13,8 +13,6 @@ const Supplier = ({
 }) => {
   const [form] = useForm();
   const inputRef = useRef();
-  const [phoneOne, setPhoneOne] = useState("");
-
   const [isInputFocused, setIsInputFocused] = useState(false);
   const handleFinish = (values) => {
     // console.log(values, "values");
@@ -77,43 +75,39 @@ const Supplier = ({
           ]}>
           <Input type="text" placeholder="name" />
         </Form.Item>
-
         <Form.Item
           name="phoneNumber"
           label="Phone Number"
           rules={[
             {
               required: true,
-              message: "please enter phone number",
+              message: "Please enter phone number",
             },
             {
-              min: 13,
-              message: "please enter a valid phone number",
+              validator: (_, value) => {
+                if (!value || isValidPhoneNumber(value)) {
+                  return Promise.resolve();
+                }
+
+                return Promise.reject(
+                  new Error("Please enter a valid phone number")
+                );
+              },
             },
-            {
-              max: 13,
-              message: "please enter a valid phone number",
-            },
-          ]}>
+          ]}
+        >
           <PhoneInput
             placeholder="Enter phone number"
-            value={phoneOne}
             countries={["ET"]}
             addInternationalOption={false}
             defaultCountry="ET"
             className="newp"
-            // style={{ backgroundColor: "red" }}
-            // country="ET"
-            // international
-            initialValueFormat="national"
             limitMaxLength
             focusInputOnCountrySelection
-            // initialValueFormat="national"
-            onChange={(value) => setPhoneOne(value)}
           />
         </Form.Item>
-        <Form.Item name="email" label="Email">
-          <Input type="email" placeholder="email" />
+        <Form.Item name="location" label="Location">
+          <Input type="location" placeholder="location" />
         </Form.Item>
         <Form.Item className="flex items-center justify-center">
           <Button htmlType="submit" className="mr-5 mt-3">

@@ -1,7 +1,7 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useDispatch } from "react-redux";
 // import api from "../../api/api";
-import { Form, Input, Tooltip, message, Button } from "antd";
+import { Form, Input,  message, Button } from "antd";
 // import { login } from "../../redux/auth/authSlice";
 import { ClipLoader } from "react-spinners";
 import { Link, useNavigate } from "react-router-dom";
@@ -40,7 +40,7 @@ const LoginPage = () => {
           }
         }
       })
-      .catch((error) => {
+      .catch(() => {
         message.error("Login failed.");
       });
   };
