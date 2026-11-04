@@ -25,7 +25,7 @@ const LoginPage = () => {
 
           form.resetFields();
           setIsLoading(false);
-          navigate("/");
+          navigate("/customer");
         } else if (loginAsync.rejected.match(action)) {
           const errorPayload = action.payload;
           setIsLoading(false);
@@ -59,8 +59,8 @@ const LoginPage = () => {
         <div className="flex justify-center">
           <p> Not registered yet ?</p>
           <Link
-            // to="/signup"
-            to="/"
+            to="/signup"
+            // to="/"
             className="text-right underline text-blue-600 pb-4 hover:cursor-pointer">
             Click here
           </Link>
