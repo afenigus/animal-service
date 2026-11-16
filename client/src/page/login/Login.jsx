@@ -25,7 +25,7 @@ const LoginPage = () => {
 
           form.resetFields();
           setIsLoading(false);
-          navigate("/customer");
+          navigate("/supplier");
         } else if (loginAsync.rejected.match(action)) {
           const errorPayload = action.payload;
           setIsLoading(false);

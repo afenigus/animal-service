@@ -69,7 +69,7 @@ const SignUp = () => {
           rules={[{ required: true, message: "Please enter your name!" }]}>
           <Input placeholder="Enter Name" />
         </Form.Item>
-        <Form.Item
+        {/* <Form.Item
           name="email"
           label="Email"
           rules={[
@@ -77,7 +77,7 @@ const SignUp = () => {
             { type: "email", message: "Please enter a valid email address!" },
           ]}>
           <Input type="email" placeholder="Enter Email" />
-        </Form.Item>
+        </Form.Item> */}
         <Form.Item
           name="phoneNumber"
           label="Phone"

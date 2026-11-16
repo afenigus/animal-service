@@ -14,7 +14,7 @@ import DisinfectList from "./views/disease/disinfectant/DisinfectList.jsx";
 import EmrgList from "./views/disease/emergency/EmrgList.jsx";
 import GWDL from "./views/disease/goatwithdisease/GWDL.jsx";
 import DoctorList from "./views/doctor/DoctorList.jsx";
-import GoatList from "./views/goat/goats/GoatList.jsx";
+import { GoatList, BreedingCards } from "./views/goat/goats/GoatList.jsx";
 import KidList from "./views/goat/kid/KidList.jsx";
 import PFUL from "./views/goat/parenatalfollowup/PFUL.jsx";
 import SalesList from "./views/sales/SalesList.jsx";
@@ -117,6 +117,7 @@ function App() {
           element={
             <SideBar>
               <GoatList />
+              <BreedingCards />
             </SideBar>
           }
         />

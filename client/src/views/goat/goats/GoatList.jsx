@@ -1,234 +1,139 @@
-import { useEffect, useState } from "react";
-import { Button, Divider, Dropdown, Form, Modal, Result, Table, message } from "antd";
-import { DownOutlined, EditOutlined, DeleteOutlined } from "@ant-design/icons";
-import api from "../../../utils/api"; // Adjust path as needed
-import Goat from "./Goat"; // Component for adding
-import GoatEdit from "./GoatEdit"; // Component for editing
-// import GoatTemplate from "../../../components/doctemplates/excel/GoatTemplete"; // Excel export template
-import { useForm } from "antd/es/form/Form";
-import numeral from "numeral";
 
-const items = [
+import React from "react";
+import "./GoatList.css";
+
+const goats = [
   {
-    key: "edit",
-    label: "Edit",
-    icon: <EditOutlined className="text-blue-500" />,
+    name: "Billy Eyelash",
+    breed: "Nigerian Dwarf",
+    age: "6 months",
+    location: "Corral",
+    gender: "♀",
+    image: "/images/goat1.jpg"
   },
   {
-    key: "delete",
-    label: "Delete",
-    icon: <DeleteOutlined className="text-red-400" />,
+    name: "Clover",
+    breed: "Nigerian Dwarf",
+    age: "1 year 2 months",
+    location: "Corral",
+    gender: "♀",
+    image: "/images/goat2.jpg"
   },
+  {
+    name: "Jose Goatse",
+    breed: "Nubian",
+    age: "2 years",
+    location: "Corral",
+    gender: "♂",
+    image: "/images/goat3.jpg"
+  },
+  {
+    name: "Sahara",
+    breed: "Goat",
+    age: "8 months",
+    location: "Corral",
+    gender: "♀",
+    image: "/images/goat4.jpg"
+  }
 ];
 
-const GoatList = () => {
-  const [goatAddView, setGoatAddView] = useState(false);
-  const [goatEditView, setGoatEditView] = useState(false);
-  const [goatDeleteView, setGoatDeleteView] = useState(false);
-  const [goatID, setGoatID] = useState();
-  const [goatDeleteID, setGoatDeleteID] = useState();
-  const [storeGoat, setStoreGoat] = useState([]);
-
-  const role = localStorage.getItem("role");
-  const [form] = useForm();
-
-  const fetchData = () => {
-    api.get("goat").then((res) => {
-      const list = res.data.data.map((item) => ({
-        id: item.id,
-        date: item.date,
-        receivingNumber: item.receivingNumber,
-        receivedFrom: item.receivedFrom,
-        bankAccount: item.bankAccount,
-        amount: item.amount,
-        referenceNumber: item.referenceNumber,
-        fsNumber: item.fsNumber,
-        reason: item.reason,
-      }));
-      setStoreGoat(list);
-    });
-  };
-
-  useEffect(() => {
-    fetchData();
-  }, []);
-
-  const onClick = ({ key }, record) => {
-    if (key === "edit") {
-      setGoatID(record.id);
-      setGoatEditView(true);
-    } else if (key === "delete") {
-      setGoatDeleteID(record.id);
-      setGoatDeleteView(true);
-    }
-  };
-
-  const handleDelete = (id) => {
-    api.delete(`goat/${id}`).then(() => {
-      setGoatDeleteView(false);
-      message.success("Goat record deleted.");
-      fetchData();
-    }).catch(() => {
-      setGoatDeleteView(false);
-      message.error("Failed to delete.");
-    });
-  };
-
-  const columns = [
-    {
-      title: "#",
-      render: (_, __, index) => index + 1,
-    },
-    {
-      title: "Date",
-      dataIndex: "date",
-      render: (date) => date?.slice(0, 10).split("-").reverse().join("/"),
-    },
-    {
-      title: "Receiving Number",
-      dataIndex: "receivingNumber",
-    },
-    {
-      title: "Received From",
-      dataIndex: "receivedFrom",
-    },
-    {
-      title: "Bank Account",
-      dataIndex: "bankAccount",
-    },
-    {
-      title: "Amount",
-      dataIndex: "amount",
-      render: (_, record) => (<p>{numeral(Number(record.amount)).format('0,0.00')}</p>)
-    },
-    {
-      title: "Reference Number",
-      dataIndex: "referenceNumber",
-    },
-    {
-      title: "F.S. Number",
-      dataIndex: "fsNumber",
-    },
-    {
-      title: "Reason",
-      dataIndex: "reason",
-    },
-    {
-      render: (_, record) =>
-        role === "admin" && (
-          <Dropdown
-            menu={{
-              items,
-              onClick: (value) => onClick(value, record),
-            }}
-          >
-            <Button>
-              Action <DownOutlined />
-            </Button>
-          </Dropdown>
-        ),
-    },
-  ];
-  const handleExport = () => {
-    message.success("Data exported successfully");
-    // console.log(data, "print data");
-    // GoatTemplate(data);
-  };
+export function GoatList() {
   return (
-    <div>
-      <h1 className="text-[1.3rem] flex justify-center">Goat Transactions</h1>
-      <Divider />
-      <Form
-        name="goat-form"
-        labelCol={{ span: 24 }}
-        wrapperCol={{ span: 24 }}
-        onFinish={fetchData}
-        form={form}>
-        <div className="flex justify- items-end ">
-          <div>
-            <Form.Item>
-              <Button onClick={() => setGoatAddView(true)}>
-                Add Goat
-              </Button>
-            </Form.Item>
+    <div className="goat-container">
+      <div className="goat-heading">
+        <span>Goats</span>
+        <span>48 animals</span>
+      </div>
+
+      {goats.map((goat, index) => (
+        <div className="goat-card" key={index}>
+          <div className="goat-image">
+            <img src={goat.image} alt={goat.name} />
+            <span className="gender">{goat.gender}</span>
           </div>
-          <div>
-            <Form.Item>
-              {role === "admin" && (
-                <Button onClick={() => handleExport(storeGoat)}>
-                  Export To Excel
-                </Button>
-              )}
-            </Form.Item>
+
+          <div className="goat-info">
+            <h3>{goat.name}</h3>
+            <p>Goat: {goat.breed}</p>
+            <p>Age: {goat.age}</p>
+            <p>📍 {goat.location}</p>
           </div>
         </div>
-      </Form>
-      <Table
-        rowKey={(record) => record.id}
-        columns={columns}
-        dataSource={storeGoat}
-        pagination={false}
-      />
-
-      {/* Add Modal */}
-      {goatAddView && (
-        <Modal
-          title="Add Goat"
-          footer={null}
-          open={goatAddView}
-          onCancel={() => setGoatAddView(false)}
-        >
-          <Goat
-            setGoatAddView={setGoatAddView}
-            fetchData={fetchData}
-          />
-        </Modal>
-      )}
-
-      {/* Edit Modal */}
-      {goatEditView && (
-        <Modal
-          title="Edit Goat"
-          footer={null}
-          open={goatEditView}
-          onCancel={() => setGoatEditView(false)}
-        >
-          <GoatEdit
-            goatID={goatID}
-            setGoatEditView={setGoatEditView}
-            fetchData={fetchData}
-          />
-        </Modal>
-      )}
-
-      {/* Delete Modal */}
-      {goatDeleteView && (
-        <Modal
-          title="Delete Goat"
-          footer={null}
-          open={goatDeleteView}
-          onCancel={() => setGoatDeleteView(false)}
-        >
-          <Result
-            status="warning"
-            title="Are you sure you want to delete this Goat record?"
-            extra={
-              <div className="w-full">
-                <Button
-                  danger
-                  className="mr-4"
-                  onClick={() => handleDelete(goatDeleteID)}
-                >
-                  Delete
-                </Button>
-                <Button onClick={() => setGoatDeleteView(false)}>Cancel</Button>
-              </div>
-            }
-          />
-        </Modal>
-      )}
+      ))}
     </div>
   );
-};
+}
 
-export default GoatList
+const breedingRecords = [
+  {
+    farm: "Dutton Stud",
+    breed: "Nubian",
+    goat: "Billy Eyelash",
+    status: "Due date is here!",
+    statusType: "danger",
+    exposure: "Mar 1, 2024",
+    exam: "Jul 4, 2024",
+    dueDate: "Jul 29, 2024"
+  },
+  {
+    farm: "Dutton Stud",
+    breed: "Nubian",
+    goat: "Billy Eyelash",
+    status: "20 days to birth",
+    statusType: "warning",
+    exposure: "Mar 1, 2024",
+    exam: "Jul 4, 2024",
+    dueDate: "Jul 29, 2024"
+  }
+];
+
+export function BreedingCards() {
+  return (
+    <div className="breeding-container">
+      {breedingRecords.map((record, index) => (
+        <div className="breeding-card" key={index}>
+          <div className="breeding-header">
+            <div className="farm-info">
+              <span className="farm-icon">🐐</span>
+              <div>
+                <h3>{record.farm}</h3>
+                <p>Goat, {record.breed}</p>
+              </div>
+            </div>
+
+            <strong>{record.goat}</strong>
+          </div>
+
+          <div className="breeding-details">
+            <div className="status-row">
+              <span className={`status ${record.statusType}`}>
+                {record.status}
+              </span>
+
+              <span>Gestation: 150 days</span>
+            </div>
+
+            <div className="date-grid">
+              <div>
+                <span>Exposure</span>
+                <strong>{record.exposure}</strong>
+              </div>
+
+              <div>
+                <span>Exam</span>
+                <strong>{record.exam}</strong>
+              </div>
+
+              <div>
+                <span>Due date</span>
+                <strong>{record.dueDate}</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default GoatList;

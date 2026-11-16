@@ -1,8 +1,9 @@
 import "./HomePage.css"
 import { useState } from 'react'
 import reactLogo from '../../assets/react.svg'
-import viteLogo from '../../assets/vite.svg'
+import viteLogo from '../../assets/goat2.svg'
 import heroImg from '../../assets/hero.png'
+import goat1 from '../../assets/goat.svg'
 import { Link } from "react-router-dom"
 
 const HomePage = () => {
@@ -29,11 +30,11 @@ const HomePage = () => {
         <section id="center">
           <div className="hero">
             <img src={heroImg} className="base" width="170" height="179" alt="" />
-            <img src={reactLogo} className="framework" alt="React logo" />
+            <img src={goat1} className="framework" alt="React logo" />
             <img src={viteLogo} className="vite" alt="Vite logo" />
           </div>
           <div>
-            <h1 className="hm1">Goat Farming</h1>
+            <h1 className="hm1">🐐 Goat Farm</h1>
             <p>
               Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
             </p>
@@ -129,7 +130,7 @@ const HomePage = () => {
         </section>
 
         <div className="ticks"></div>
-        <section id="spacer">7xGoat Farming Service</section>
+        <section id="spacer" >🐐7xGoat Farming Service</section>
     </>
   )
 }
