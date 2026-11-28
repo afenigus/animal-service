@@ -77,22 +77,17 @@ const Customer = ({
           ]}>
           <Input type="text" placeholder="name" />
         </Form.Item>
-
         <Form.Item
           name="phoneNumber"
           label="Phone Number"
           rules={[
             {
               required: true,
-              message: "please enter phone number",
+              message: "Please enter phone number",
             },
             {
-              min: 13,
-              message: "please enter a valid phone number",
-            },
-            {
-              max: 13,
-              message: "please enter a valid phone number",
+              pattern: /^(?:\+251|251|0)?[79][0-9]{8}$/,
+              message: "Please enter a valid Ethiopian phone number",
             },
           ]}>
           <PhoneInput
@@ -102,18 +97,14 @@ const Customer = ({
             addInternationalOption={false}
             defaultCountry="ET"
             className="newp"
-            // style={{ backgroundColor: "red" }}
-            // country="ET"
-            // international
             initialValueFormat="national"
             limitMaxLength
             focusInputOnCountrySelection
-            // initialValueFormat="national"
             onChange={(value) => setPhoneOne(value)}
           />
         </Form.Item>
         <Form.Item name="location" label="Location">
-          <Input type="location" placeholder="location" />
+          <Input placeholder="Location" />
         </Form.Item>
         <Form.Item className="flex items-center justify-center">
           <Button htmlType="submit" className="mr-5 mt-3">
