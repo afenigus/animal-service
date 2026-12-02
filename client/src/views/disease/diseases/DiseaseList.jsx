@@ -26,14 +26,13 @@ const DiseaseList = () => {
   const [storeDisease, setStoreDisease] = useState([]);
   const searchData = () => {
     api.get("disease").then((response) => {
-      // console.log(response.data.data)
+      console.log(response.data.data)
       setStoreDisease(response.data.data);
     });
   };
   useEffect(() => {
     searchData();
   }, []);
-
   const onClick = ({ key }, record) => {
     if (key == "edit") {
       setDiseaseID(record.id);
@@ -81,7 +80,7 @@ const DiseaseList = () => {
   ];
   const handleDelete = async (id) => {
     try {
-      console.log(id, "delete record id");
+      // console.log(id, "delete record id");
       api
         .delete(`disease/${id}`)
         .then(() => {

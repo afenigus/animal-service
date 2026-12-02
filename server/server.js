@@ -20,7 +20,7 @@ const customerRouter = require("./router/CustomerRouter");
 // const licenseRouter = require("./router/LicenseRouter");
 // const orderRouter = require("./router/OrderRouter");
 // const recordRouter = require("./router/RecordRouter");
-// const debitedRouter = require("./router/DebitedRouter");
+const diseaseRouter = require("./router/DiseaseRouter");
 // const creditedRouter = require("./router/CreditedRouter");
 const loginRouter = require("./router/LoginRouter");
 const cors = require("cors");
@@ -55,7 +55,7 @@ app.use("/customer", customerRouter);
 // app.use("/license", licenseRouter);
 // app.use("/order", orderRouter);
 // app.use("/record", recordRouter );
-// app.use("/debited", debitedRouter );
+app.use("/disease", diseaseRouter );
 // app.use("/credited", creditedRouter );
 app.use("/login", loginRouter);
 

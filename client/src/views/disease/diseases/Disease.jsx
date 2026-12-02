@@ -16,15 +16,10 @@ const Disease = ({
   const handleSubmit = async (values) => {
     try {
       setLoading(true);
-
       const response = await api.post("disease", values);
-
       const newDisease = response.data.data;
-
       setStoreDisease((prev) => [...prev, newDisease]);
-
       message.success("Disease added successfully!");
-
       form.resetFields();
       setDiseaseAddView(false);
     } catch (error) {
@@ -57,7 +52,6 @@ const Disease = ({
         >
           <Input placeholder="Enter disease name" />
         </Form.Item>
-
         <Form.Item
           label="Description"
           name="description"
@@ -73,7 +67,6 @@ const Disease = ({
             placeholder="Enter disease description"
           />
         </Form.Item>
-
         <Form.Item
           label="Symptoms"
           name="symptoms"
@@ -89,14 +82,12 @@ const Disease = ({
             placeholder="Enter disease symptoms"
           />
         </Form.Item>
-
         <div className="flex justify-end gap-3">
           <Button
             onClick={() => setDiseaseAddView(false)}
           >
             Cancel
           </Button>
-
           <Button
             type="primary"
             htmlType="submit"
