@@ -102,7 +102,7 @@ const VaccinationList = () => {
         })
         .catch((err) => {
           message.error("You can't delete this Item!");
-          setItemDeleteView(false);
+          setVaccinationDeleteView(false);
         });
     } catch (err) {
       // console.log(err);
